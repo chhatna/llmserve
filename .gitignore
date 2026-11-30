@@ -1,0 +1,9 @@
+build/
+models/*.bin
+*.exe
+*.o
+*.obj
+*.pdb
+*.bundle
+docs/screenshots/*.tmp.png
+.DS_Store

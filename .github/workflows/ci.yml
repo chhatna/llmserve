@@ -1,0 +1,37 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-and-test:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            name: linux-x86_64-avx2
+            cmake_flags: -DCMAKE_BUILD_TYPE=Release
+          - os: ubuntu-latest
+            name: linux-asan-ubsan
+            cmake_flags: -DCMAKE_BUILD_TYPE=Debug -DLLMSERVE_SANITIZE=ON
+          - os: ubuntu-latest
+            name: linux-tsan
+            cmake_flags: -DCMAKE_BUILD_TYPE=Debug -DLLMSERVE_TSAN=ON
+          - os: macos-latest
+            name: macos-arm64-neon
+            cmake_flags: -DCMAKE_BUILD_TYPE=Release
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S . -B build ${{ matrix.cmake_flags }}
+      - name: Build
+        run: cmake --build build --parallel
+      - name: Run Unit & Integration Tests
+        run: ./build/llmserve_tests
+      - name: Benchmark Smoke Test
+        if: matrix.name == 'linux-x86_64-avx2' || matrix.name == 'macos-arm64-neon'
+        run: ./build/llmbench --synthetic --tokens 24

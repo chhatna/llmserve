@@ -7,3 +7,8 @@ models/*.bin
 *.bundle
 docs/screenshots/*.tmp.png
 .DS_Store
+out/
+*.gguf
+*.safetensors
+.vs/
+.vscode/

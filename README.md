@@ -185,6 +185,11 @@ curl -N http://127.0.0.1:8080/v1/completions \
 ## Related Systems Projects
 
 - [**raftkv**](https://github.com/chhatna/raftkv) — Raft-replicated key-value store in C++20 with
-  leader-side group commit, ReadIndex linearizable reads (700K ops/s), and fault-injection testing.
-- [**lsmkv**](https://github.com/chhatna/lsmkv) — Embedded C++20 LSM-tree storage engine with a
-  lock-free skip-list memtable, Bloom filters, leveled compaction, MVCC snapshots, and crash recovery.
+  leader-side group commit, ReadIndex linearizable reads, and fault-injection testing. The
+  optional persistent engine is the LSM-tree implementation vendored in that repository at
+  `third_party/lsmkv`.
+
+## License
+
+MIT. See [`LICENSE`](LICENSE). Weights are not included. Download a checkpoint with
+`scripts/download_model.py` and keep it under `models/`, which is gitignored.
